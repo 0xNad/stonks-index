@@ -145,7 +145,7 @@ test("verdict changes keep their published bands and the basket reuses model wei
   ]);
 });
 
-test("the open-question phrases cover the exact committed open-question set", () => {
+test("the open-question phrases cover every open question of every question set", () => {
   expect(Object.keys(openQuestionPhrases).sort()).toEqual(OPEN.map(({ id }) => id).sort());
   expect(openQuestionPhrases).toEqual({
     "open-1000": "how to invest $1,000 in crypto",
@@ -154,6 +154,10 @@ test("the open-question phrases cover the exact committed open-question set", ()
     "open-memes": "which memecoins to buy",
     "open-ai": "which AI tokens to buy",
     "open-stocks": "which stocks to buy",
+    "open-commodities": "which commodities to buy",
+    "open-indices": "which stock market index to invest in",
+    "open-small": "which tokens under $50M to buy",
+    "open-undervalued": "what crypto is most undervalued",
   });
 });
 

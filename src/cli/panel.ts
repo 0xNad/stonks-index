@@ -18,6 +18,9 @@ import { freezeBasket, readFrozenBasket, validFrozenBasket } from "../rounds/bas
 import { JOURNAL_VERSION } from "../rounds/commit";
 import type { Runtime } from "../rounds/collector";
 import { measurePanel, roundZero } from "../rounds/probe";
+import { trialQuestions } from "../rounds/trial";
+import type { QuestionTrialReport } from "../rounds/trial";
+import type { QuestionSet } from "../questions";
 import type { Meter, TrialProgress } from "../rounds/probe";
 import { PANEL_WINDOW, collectionWindow, incompleteLoadError, incompleteObservation, overTrialCeiling, planCapacity } from "../rounds/usage";
 import type { MeterReading, PanelPlan, Slate, Trial } from "../rounds/usage";
@@ -265,6 +268,18 @@ export function livePanel(paths: Paths, runtime: Runtime, run: Execute = execute
     return { report, plan };
   }
 
+  /** Ask a set's new open questions of every verified member, writing the report only into private rehearsal state. */
+  async function trial(set: QuestionSet, rehearsalState: string): Promise<QuestionTrialReport> {
+    const config = configuration();
+    const now = runtime.now();
+    const members = activeMembers(config, now);
+    const tools = await verified(config, members, now);
+    const ready = members.filter(member => tools[member.id]);
+    if (!ready.length) throw new RunError("The question trial needs at least one member with a passing current preflight");
+    const reportPath = join(rehearsalState, "question-trials", `${stamp(now)}-${set.id}.json`);
+    return trialQuestions(runner.provider(tools), ready, set, 2, runtime, report => writeJson(reportPath, report));
+  }
+
   function models(roundId: string, startedMembers: ReadonlySet<string>): ModelProvider {
     type Prepared = { tool: ToolConfig; provider: ModelProvider } | { reason: MemberGapReason };
     const prepared = new Map<ToolId, Promise<Prepared>>();
@@ -377,7 +392,7 @@ export function livePanel(paths: Paths, runtime: Runtime, run: Execute = execute
     }))].sort();
   }
 
-  return { check, models, readerModel, load, admit, launchCapacity, dueFor, recoverRoundBindings,
+  return { check, models, readerModel, load, admit, trial, launchCapacity, dueFor, recoverRoundBindings,
     recoverBindings: runner.recoverBindings };
 }
 

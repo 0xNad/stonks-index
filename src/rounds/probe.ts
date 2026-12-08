@@ -2,7 +2,7 @@ import { RunError } from "../core/errors";
 import type { PanelMember, Usage } from "../core/types";
 import { UNKNOWN_USAGE } from "../panel";
 import type { ModelProvider } from "../panel";
-import { questionsFor, schedule } from "../questions";
+import { questionSetFor, questionsFor, schedule } from "../questions";
 import { MINUTE, SECOND, stamp, utcDate } from "../storage";
 import { validFrozenBasket } from "./basket";
 import type { Basket } from "./basket";
@@ -26,7 +26,7 @@ async function measure(models: ModelProvider, members: PanelMember[], basket: Ba
   meter: Meter, runtime: Runtime) {
   const started = runtime.now();
   const day = utcDate(started);
-  const questions = questionsFor(slate === "framing" ? 1 : 2, basket);
+  const questions = questionsFor(questionSetFor(day), slate === "framing" ? 1 : 2, basket);
   const slots = schedule(day, questions, members, 3);
   const byId = new Map(questions.map(question => [question.id, question.text]));
   const results = await Promise.allSettled(members.map(async member => {

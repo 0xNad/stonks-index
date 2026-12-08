@@ -80,17 +80,29 @@ function stageExport({ output, candidate, link }: ReleaseWorkspace, roundId: str
   return { files, live, projectId, ...(typeof orgId === "string" && /^team_[A-Za-z0-9]+$/.test(orgId) && { teamId: orgId }) };
 }
 
-// Captured provider output stays private, including on failure.
+async function diagnosticTail(stream: ReadableStream<Uint8Array>): Promise<string> {
+  const reader = stream.getReader();
+  const decoder = new TextDecoder();
+  let tail = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return (tail + decoder.decode()).slice(-4096).trim();
+    tail = (tail + decoder.decode(value, { stream: true })).slice(-4096);
+  }
+}
+
 async function runCommand({ args, cwd, env, timeoutMs, capture }: Parameters<ReleasePorts["run"]>[0]): Promise<string> {
   const child = Bun.spawn(args, { cwd, env, detached: timeoutMs !== undefined,
-    stdio: ["ignore", capture ? "pipe" : "ignore", capture ? "ignore" : "inherit", writerLockContext()?.fd ?? "ignore"] });
+    stdio: ["ignore", capture ? "pipe" : "ignore", capture ? "pipe" : "inherit", writerLockContext()?.fd ?? "ignore"] });
   let timedOut = false;
   const timer = timeoutMs === undefined ? undefined : setTimeout(() => {
     timedOut = true;
     try { process.kill(-child.pid, "SIGKILL"); } catch { child.kill("SIGKILL"); }
   }, timeoutMs);
   try {
-    const [code, output] = await Promise.all([child.exited, capture ? new Response(child.stdout).text() : ""]);
+    const [code, output, diagnostics] = await Promise.all([child.exited,
+      capture ? new Response(child.stdout).text() : "", child.stderr ? diagnosticTail(child.stderr) : ""]);
+    if ((timedOut || code !== 0) && diagnostics) console.error(`Vercel CLI (last stderr):\n${diagnostics}`);
     if (timedOut && timeoutMs !== undefined) throw new ReleaseError(`Command timed out after ${timeoutMs / 1_000} seconds`);
     if (code !== 0) throw new ReleaseError(`Command exited with status ${code}`);
     return output;

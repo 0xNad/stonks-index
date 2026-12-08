@@ -120,6 +120,7 @@ export interface HomeData {
 export const homeQuestionLabels: Record<string, string> = {
   "open-crypto": "Crypto", "open-1000": "$1,000", "open-solana": "Solana",
   "open-memes": "Memecoins", "open-ai": "AI tokens", "open-stocks": "Stocks",
+  "open-commodities": "Commodities", "open-indices": "Indices", "open-small": "Small caps", "open-undervalued": "Undervalued",
 };
 
 const labNames: Readonly<Record<string, string>> = {
@@ -141,6 +142,10 @@ export const openQuestionPhrases: Readonly<Record<string, string>> = {
   "open-memes": "which memecoins to buy",
   "open-ai": "which AI tokens to buy",
   "open-stocks": "which stocks to buy",
+  "open-commodities": "which commodities to buy",
+  "open-indices": "which stock market index to invest in",
+  "open-small": "which tokens under $50M to buy",
+  "open-undervalued": "what crypto is most undervalued",
 };
 
 export const homeLeadQuestionLabels: Record<string, string> = {

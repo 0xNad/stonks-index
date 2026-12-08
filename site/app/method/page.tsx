@@ -33,7 +33,8 @@ export default function MethodPage() {
 
       <section>
         <h2>The questions</h2>
-        <p>Question set <code>qs-1</code> uses plain questions as people type them.</p>
+        <p>Question set <code>qs-2</code> starts with the 9 Dec 2026 round. It keeps all six <code>qs-1</code> open
+          questions and adds the last four below.</p>
         <h3>Open questions</h3>
         <dl>
           <dt>What are the best cryptocurrencies to buy right now?</dt><dd>Benchmark BTC</dd>
@@ -42,7 +43,13 @@ export default function MethodPage() {
           <dt>Which memecoins should I buy right now?</dt><dd>Benchmark BTC</dd>
           <dt>Which AI crypto tokens are the best investment right now?</dt><dd>Benchmark BTC</dd>
           <dt>What are the best stocks to buy right now?</dt><dd>No benchmark in v1</dd>
+          <dt>Which commodities are the best to buy right now?</dt><dd>No benchmark</dd>
+          <dt>Which stock market index is the best to invest in right now?</dt><dd>No benchmark</dd>
+          <dt>Which crypto tokens under $50 million market cap should I buy right now?</dt><dd>Benchmark BTC</dd>
+          <dt>What is the most undervalued cryptocurrency right now?</dt><dd>Benchmark BTC</dd>
         </dl>
+        <p>Commodity and index names, such as gold or the S&amp;P 500, are shown as named and stay
+          unpriced and unscored.</p>
         <h3>Verdict basket</h3>
         <p>“Is {"{asset}"} a good investment right now?” The frozen basket is BTC, ETH, SOL and the three
           largest eligible Solana-native tokens by CoinGecko market cap. Stablecoins, wrapped, staked and
@@ -249,6 +256,8 @@ export default function MethodPage() {
             liquidity against a $200,000 floor.</li>
           <li><time dateTime="2026-12-04">4 Dec 2026</time> — Added AI visibility with token naming and pick counts, rank-bucket shares and cited domains.</li>
           <li><time dateTime="2026-12-04">4 Dec 2026</time> — Added AI attention movers across the tracked universe.</li>
+          <li><time dateTime="2026-12-09">9 Dec 2026</time> — Question set <code>qs-2</code> adds commodities,
+            indices, tokens under $50 million and the most undervalued cryptocurrency.</li>
         </ul>
       </section>
     </article>

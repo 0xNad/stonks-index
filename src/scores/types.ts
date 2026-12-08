@@ -13,6 +13,10 @@ export const QUESTION_BENCHMARKS: Readonly<Record<string, Benchmark | null | und
   "open-memes": "BTC",
   "open-ai": "BTC",
   "open-stocks": null,
+  "open-commodities": null,
+  "open-indices": null,
+  "open-small": "BTC",
+  "open-undervalued": "BTC",
 };
 
 export type Horizon = typeof HORIZONS[number];

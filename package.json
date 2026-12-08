@@ -26,6 +26,7 @@
     "setup-devnet": "bun src/cli/main.ts setup-devnet",
     "rehearse": "bun src/cli/main.ts rehearse",
     "probe-rpc": "bun src/cli/main.ts probe-rpc",
+    "question-trial": "bun src/cli/main.ts question-trial",
     "release-check": "bun scripts/secret-scan.ts release",
     "release": "bun scripts/release.ts"
   },

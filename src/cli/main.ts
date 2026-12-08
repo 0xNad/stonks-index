@@ -16,6 +16,7 @@ import { LIVE_RUNTIME, collect } from "../rounds/collector";
 import { rehearse } from "../rounds/rehearsal";
 import type { Guard } from "../guard";
 import type { PanelPlan } from "../rounds/usage";
+import { addedQuestions, questionSet } from "../questions";
 import { paths, readJson, withWriterLock } from "../storage";
 import { assertPrivateState, collectorGuard, livePanel, profilePreview } from "./panel";
 import { coverDailyRound, coverPendingDailyRounds, readDailyRound, readPendingDailyRounds, resolveDailyRoundAgain, scoreDailyRounds } from "./pipeline";
@@ -229,6 +230,18 @@ async function main(command: string | undefined, args: string[]): Promise<number
       const receipt = await rehearse(output, privateRehearsal, pilot, committer);
       print(receipt);
       return receipt.status === "finalized" ? 0 : 1;
+    }
+    case "question-trial": {
+      const set = questionSet(onlyArg(args, "Usage: bun run question-trial -- <question-set-id>"));
+      if (!set || !addedQuestions(set).length) throw new RunError("The question trial needs a set that adds open questions");
+      // The trial shares the mini's sign-ins with rounds, so it takes the collector lock; its report stays private.
+      const report = await withWriterLock(output.state, async () => {
+        await panel.recoverBindings();
+        return panel.trial(set, privateRehearsal.state);
+      });
+      print({ set: report.set, members: report.members, calls: report.calls.length,
+        answers: report.calls.filter(call => call.answer).length });
+      return 0;
     }
     case "probe-rpc": {
       const roundId = onlyArg(args, "Usage: bun run probe-rpc -- <round-id>");

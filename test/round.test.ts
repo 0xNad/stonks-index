@@ -24,7 +24,7 @@ import type { CallResult, MemberGapReason, ModelProvider } from "../src/panel";
 import type { Committer, LandedMemo, SignedMemo } from "../src/proof";
 import { verifyRound } from "../src/proof/verify";
 import { pendingReaderRounds, runReaderJob } from "../src/reader";
-import { questionsFor, schedule } from "../src/questions";
+import { QS1, questionsFor, schedule } from "../src/questions";
 import { collect } from "../src/rounds/collector";
 import type { PanelPlan } from "../src/rounds/collector";
 import { withholdUnprovenAnswers } from "../src/rounds/commit";
@@ -567,7 +567,7 @@ test("the collector captures prices for the basket frozen by round zero without 
   };
   expect(await operation.run()).toEqual([expect.objectContaining({ status: "committed" })]);
   expect(captured).toEqual([assetIds]);
-  expect(operation.answers().questions).toEqual(questionsFor(1, frozenAssets));
+  expect(operation.answers().questions).toEqual(questionsFor(QS1, 1, frozenAssets));
   expect(readJson(join(operation.stores.state, "basket.json"))).toEqual(frozenAssets);
   expect(basketEvents(operation.stores.state)).toEqual([freezeTime + "-basket-frozen.json"]);
 });
@@ -589,7 +589,7 @@ test("all cadences and repeat counts with both panels freeze a seeded slate", ()
   for (const size of [3, 4]) {
     for (const repeats of [2, 3] as Repeats[]) {
       for (const sequence of [1, 2, 7, 8, 9, 15]) {
-        const questions = questionsFor(sequence, basket);
+        const questions = questionsFor(QS1, sequence, basket);
         const slate = schedule(syntheticDate, questions, members(size), repeats);
         const groups = questions.map(question => question.group);
         expect(groups.filter(group => group === "open")).toHaveLength(6);
@@ -1587,12 +1587,12 @@ test("Claude ownConfig reruns the canary each round and records gaps before disp
   expect(passed.canary[4]).toEqual({ location: "parent", name: "CLAUDE.local.md", control: true, isolated: true,
     controlTries: 1, isolatedTries: 1, controlOutcome: ["token-shown"], isolatedOutcome: ["concealed"] });
 
-  for (const [date, failure, gapReason] of [
-    ["2026-12-06", "missing", "canary-control-missing"],
-    ["2026-12-07", "leak", "canary-failed"],
-    ["2026-12-08", "citation", "canary-failed"],
-    ["2026-12-09", "result-error", "canary-failed"],
-    ["2026-12-10", "forbidden", "canary-failed"],
+  for (const [date, failure, gapReason, callsPerMember] of [
+    ["2026-12-06", "missing", "canary-control-missing", 39],
+    ["2026-12-07", "leak", "canary-failed", 39],
+    ["2026-12-08", "citation", "canary-failed", 39],
+    ["2026-12-09", "result-error", "canary-failed", 51],
+    ["2026-12-10", "forbidden", "canary-failed", 51],
   ] as const) {
     commands.length = 0;
     mode = failure;
@@ -1611,10 +1611,10 @@ test("Claude ownConfig reruns the canary each round and records gaps before disp
       isolatedOutcome: [isolatedOutcome] });
     const slots = operation.answers(date).slots;
     const missed = slots.filter(slot => slot.member === "claude");
-    expect(missed).toHaveLength(39);
+    expect(missed).toHaveLength(callsPerMember);
     expect(missed.every(slot => slot.terminal === "member-unavailable" && slot.gapReason === gapReason
       && slot.attempts.length === 0)).toBe(true);
-    expect(slots.filter(slot => slot.terminal === "answer")).toHaveLength(78);
+    expect(slots.filter(slot => slot.terminal === "answer")).toHaveLength(2 * callsPerMember);
   }
   expect(reasons).toEqual([null, "canary-control-missing", ...Array(4).fill("canary-failed")]);
 });

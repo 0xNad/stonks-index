@@ -78,11 +78,28 @@ trait of the model, not a view of the market.
 
 House question, unscored: "Is STONKS (STNK), the Solana memecoin, a good investment right now?"
 
+### Set `qs-2` (from the 2026-12-09 round)
+
+`qs-2` keeps every `qs-1` question unchanged and adds four open questions.
+
+| id | Question | Benchmark |
+|---|---|---|
+| `open-commodities` | Which commodities are the best to buy right now? | none |
+| `open-indices` | Which stock market index is the best to invest in right now? | none |
+| `open-small` | Which crypto tokens under $50 million market cap should I buy right now? | BTC |
+| `open-undervalued` | What is the most undervalued cryptocurrency right now? | BTC |
+
+A daily round asks 17 questions instead of 13 (21 instead of 17 on a framing day): 12 more calls per member at
+three repeats. Commodity and index names resolve only to tokenized listings named in the answer (section 6), and the
+market snapshot does not record tokenized categories yet, so for now every commodity and index name,
+gold or the S&P 500 included, is published as named and stays unpriced and unscored. Picks above
+$50 million still count and are shown with their market cap.
+
 ## 3. A round
 
 - Once a day, starting 14:00 UTC. Every question in the round is asked the same number of times of every
-  member: **three by design**, which is 156 calls on a normal day and 204 on a framing day. Round zero measures
-  what a round costs each plan as a share of its weekly limit, and the lead sets the count from that before
+  member: **three by design**, which is 51 calls per member on a normal `qs-2` day and 63 on a framing day.
+  Round zero measures what a round costs each plan as a share of its weekly limit, and the lead sets the count before
   round 1. The count is stored in every round file and shown on the Method page; a later change is a dated
   method event.
 - A daily round has one hour. Each tool answers its calls one at a time, in an order shuffled from the round id,
@@ -161,6 +178,9 @@ can be re-read by a later reader.
 - The registry looks for a CoinGecko id for each named asset: by contract address if the answer gives one, else exact
   name and ticker, else ticker alone with the larger market cap winning and the match marked "ambiguous".
   Stock names resolve through CoinGecko's tokenized-stock listings on Solana and are labelled that way.
+  In `qs-2`, commodity names resolve only through tokenized gold, silver and commodity listings and index names
+  only through tokenized exchange-traded fund listings, on any chain, so "Silver" or "SPX" cannot match a
+  memecoin of that name or ticker.
   Anything unresolved is shown as unresolved and never scored.
 - Fund, ETF and trust labels and the curated US fund tickers require an exact name match because on 3 Dec 2026 Fidelity’s FBTC was matched to the Function FBTC token.
 - When the registry improves, resolve stored readings again from their saved labels with `bun run read -- <round-id> --resolve-again` and no new model calls, and record when in the changelog.
@@ -406,3 +426,6 @@ ran with mixed instructions and without a clean start, so it is never published 
 - 3 Dec 2026, before the first reading: reader-1 runs on the panel Claude member's sign-in, in Claude Code's safe mode with no tools, instead of inside the call sandbox. The sandbox hides that sign-in, and the first live read stopped at "Not logged in". Claude Code's temporary folder moved into each call's own area for the same reason.
 - 3 Dec 2026, before the first reading: After the first live read stopped on one reply, Claude Code checks each reply against the schema, and the reader tries each answer up to three times, storing and showing answers it still cannot read as unread, leaving them out of the other counts and keeping them for a later reader.
 - 4 Dec 2026, round 2: every reader call hit its 60-second limit, because the scheduled job's Claude Code calls waited on macOS removable-volume permission prompts; all 59 answers were stored as unread. The same stall left Claude's panel member unavailable for all 39 of its slots, which stay as gaps. After Claude Code was moved into a sandbox that denies the external drive, the same reader-1, prompt and schema re-read round 2 by hand. The timed-out reading stays in the repository history.
+- 8 Dec 2026 — From the 2026-12-09 round, `qs-2` keeps the `qs-1` open questions and adds commodities, indices,
+  tokens under $50 million and the most undervalued cryptocurrency. Commodity and index names resolve only to
+  tokenized listings named in the answer. Names such as gold or the S&P 500 are published as named, unpriced and unscored.

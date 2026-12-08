@@ -518,13 +518,14 @@ function releaseFixture(f: Awaited<ReturnType<typeof fixture>>, dataOverride?: s
     STONKS_DATA_DIR: dataOverride, STONKS_STATE_DIR: f.output.state, STONKS_DEPLOY_DIR: deploy, STONKS_SITE_ORIGIN: fixtureOrigin,
     PATH: process.env.PATH,
   };
-  const run = ({ lookup = f.inputs.lookup, afterBuild, afterUpload, realBuild = false, omitUpload }: {
+  const run = ({ lookup = f.inputs.lookup, afterBuild, afterUpload, realBuild = false, omitUpload, scheduled = false }: {
     lookup?: FinalizedLookup; afterBuild?: (output: string) => void; afterUpload?: () => void;
-    realBuild?: boolean; omitUpload?: string;
+    realBuild?: boolean; omitUpload?: string; scheduled?: boolean;
   } = {}) => {
     const server = releaseServer({ omit: omitUpload });
     uploaded = server.uploaded;
-    return runRelease({ root, home: join(dirname(deploy), "home"), bun: process.execPath, env }, {
+    const home = join(dirname(deploy), "home");
+    return runRelease({ root, home, bun: process.execPath, env, scheduled }, {
       ...releasePorts,
       hasSite(actualRoot) {
         expect(actualRoot).toBe(root);
@@ -543,6 +544,8 @@ function releaseFixture(f: Awaited<ReturnType<typeof fixture>>, dataOverride?: s
       },
       async run(command) {
         const { args, env: buildEnv, cwd } = command;
+        const cache = scheduled && args[1] === "-y" ? join(home, ".local", "state", "stonks-index", "npm-cache") : undefined;
+        expect(buildEnv.npm_config_cache).toBe(cache);
         steps.push(args[1] === "-y" ? args[3]! : args[1]!);
         await withWriterLock(f.output.state, async () => {});
         if (args[1] === "run") {
@@ -607,7 +610,7 @@ test.each(["reader", "prices", "pools"] as const)("releases a finalized receipt 
 
   expect(await publish(f.output, f.inputs.guard, fixtureOrigin)).toMatchObject({ roundId, readingReady: failure !== "reader" });
   const release = releaseFixture(f);
-  expect(await release.run()).toBe(true);
+  expect(await release.run({ scheduled: failure === "reader" })).toBe(true);
   expect(release.logs.at(-1)).toContain(`round ${roundId} served`);
   expect(release.served(`proof-files/rounds/${roundId}.answers.json`)).toEqual(readFileSync(f.answersFile));
   expect(release.servedJson(`proof-files/proofs/${roundId}.json`)).toEqual(f.proof);

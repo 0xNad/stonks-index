@@ -209,3 +209,9 @@ bun run probe-rpc -- "$round_id"
 The memo rehearsal and byte streams stay in private state outside the daily sequence. If the devnet
 faucet rate-limits the airdrop, fund the printed devnet address through a faucet. Use
 `STONKS_RPC_ORIGIN` to check the intended browser origin against the public RPC.
+
+## Changelog
+
+- 8 Dec 2026 — From the 2026-12-09 round, `qs-2` keeps the `qs-1` open questions and adds commodities, indices,
+  tokens under $50 million and the most undervalued cryptocurrency. Commodity and index names resolve only to
+  tokenized listings named in the answer. Names such as gold or the S&P 500 are published as named, unpriced and unscored.

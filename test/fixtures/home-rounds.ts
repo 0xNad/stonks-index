@@ -1,6 +1,7 @@
 import { join } from "node:path";
 import { jsonBytes, sha256 } from "../../src/core/bytes";
 import type { Answer, Asset, Proof, Slot } from "../../src/core/types";
+import { QS2, questionSetFor } from "../../src/questions";
 import { loadCommittedRound, READER_VERSION } from "../../src/reader";
 import type { CommittedSlot } from "../../src/reader";
 import { readRound } from "../../src/readings";
@@ -93,6 +94,14 @@ export async function writeHomeRound(paths: Paths, roundId: string, sequence: nu
       reply("grok", "open-stocks", 1, "Synthetic Stock", [{ ...stock, name: "Synthetic Stock", quote: "Synthetic Stock" }], null),
       reply("grok", "open-stocks", 2, fund.quote, [fund], null),
     );
+  }
+  if (questionSetFor(roundId) === QS2) {
+    questions.splice(0, questions.length, ...QS2.open, ...questions.filter(({ group }) => group !== "open"));
+    for (const [question, name] of [["open-commodities", "Gold"], ["open-indices", "S&P 500"],
+      ["open-small", "Synthetic Rise"], ["open-undervalued", "Synthetic First"]] as const) {
+      const named = pick(name);
+      slots.push(reply("synth", question, 1, named.quote, [named], null));
+    }
   }
   const answersBytes = jsonBytes({ schema: "stonks-index/answers/1", roundId, sequence, questions,
     panel: panel.filter(member => includeGrok || member.id !== "grok"),

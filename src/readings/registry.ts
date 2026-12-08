@@ -63,10 +63,25 @@ export function isHouseQuestion(question: Question, snapshot: ReadonlyMap<string
   return HOUSE_IDS.has(assetId) || (!!asset && isHouseAsset(asset));
 }
 
+/**
+ * Questions whose names resolve only among CoinGecko's tokenized listings of one kind (`docs/method.md`, section 6),
+ * so a plain "gold", "silver" or "SPX" cannot land on a memecoin with that name or ticker.
+ */
+export const TOKENIZED_SCOPES: Readonly<Record<string, { categories: RegExp; solanaOnly: boolean }>> = {
+  "open-stocks": { categories: /\btokenized[ -](?:stocks?|equities)\b/i, solanaOnly: true },
+  "open-commodities": { categories: /\btokenized (?:gold|silver|commodit(?:y|ies))\b/i, solanaOnly: false },
+  "open-indices": { categories: /\btokenized exchange-traded funds\b/i, solanaOnly: false },
+};
+
+function inScope(asset: Asset, questionId: string): boolean {
+  if (!Object.hasOwn(TOKENIZED_SCOPES, questionId)) return true;
+  const { categories, solanaOnly } = TOKENIZED_SCOPES[questionId]!;
+  return (!solanaOnly || !!asset.solanaMint) && !!asset.categories?.some(category => categories.test(category));
+}
+
 export const snapshotRegistry: MarketRegistry = {
   lookup(snapshot, name, questionId) {
-    const assets = [...snapshot.values()].filter(asset => questionId !== "open-stocks"
-      || (asset.solanaMint && asset.categories?.some(category => /\btokenized[ -](?:stocks?|equities)\b/i.test(category))));
+    const assets = [...snapshot.values()].filter(asset => inScope(asset, questionId));
     const named = key(name.name);
     const ticker = name.symbol === null ? null : key(name.symbol);
     const fund = /\b(?:fund|etf|trust)\b/i.test(named) || fundTickers.has(named)

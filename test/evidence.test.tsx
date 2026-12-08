@@ -10,9 +10,11 @@ import { AgreementBars, BoardQuestionView } from "../site/lib/board-question";
 import { boardTopPicks } from "../site/lib/board-top-picks";
 import { prepareProofs } from "../site/scripts/prepare-proofs";
 import { prepareHome } from "../site/lib/home-export";
+import { QuestionLeaderBoxes } from "../site/lib/question-leaders";
 import { answerTextPath } from "../site/lib/static-details";
 import { answerDisplay } from "../src/core/answer-display";
 import type { AssetPayload } from "../src/core/asset-page";
+import type { FeedPayload } from "../src/core/feed";
 import type { HomeData } from "../src/core/home";
 import type { Proof } from "../src/core/types";
 import { publish } from "../src/publish";
@@ -41,6 +43,41 @@ const board = publishHome(proof, readings).board!;
 const committed = readJson<Pick<CommittedRound, "slots" | "questions" | "panel">>(join(data, "rounds", `${roundId}.answers.json`));
 const assets = readJson<AssetPayload>(join(siteData, "assets.json")).assets;
 const lines = (file: string) => readFileSync(join(siteData, file), "utf8").split(/\r?\n/).filter(row => row.startsWith(`${roundId},`));
+
+test("the qs-2 board renders each open question and exports unpriced names without picks", async () => {
+  const dir = mkdtempSync(join(realpathSync(tmpdir()), "stonks-qs2-evidence-"));
+  try {
+    const output = paths(join(dir, "state"), join(dir, "data"));
+    const date = "2026-12-09";
+    await writeHomeRound(output, date, 7);
+    await publish(output, () => null);
+    const directory = join(output.data, "site");
+    const { board } = readJson<HomeData>(join(directory, "home.json"));
+    const html = renderToStaticMarkup(<QuestionLeaderBoxes board={board!} />);
+    expect(html.match(/<h3\b/g)).toHaveLength(10);
+    for (const label of ["Commodities", "Indices", "Small caps", "Undervalued"]) expect(html).toContain(`>${label}</h3>`);
+
+    const { questions } = readJson<FeedPayload>(join(directory, "feed.json")).rounds[0]!;
+    const coverage = readFileSync(join(directory, "coverage.csv"), "utf8");
+    const picks = readFileSync(join(directory, "picks.csv"), "utf8");
+    for (const [id, name] of [["open-commodities", "Gold"], ["open-indices", "S&P 500"]] as const) {
+      expect(board!.questions.find(question => question.id === id)).toMatchObject({ rows: [], unresolved: [{ name, answers: 1 }] });
+      expect(questions.find(question => question.id === id)?.picks).toEqual([]);
+      expect(coverage).toContain(`${date},${id},synth`);
+      expect(picks).not.toContain(`,${id},`);
+    }
+    expect(html).toContain(">Gold</strong>");
+    expect(html).toContain(">S&amp;P 500</strong>");
+    expect(html).toContain("No CoinGecko price for these names, so they are never scored.");
+    for (const id of ["open-small", "open-undervalued"]) {
+      expect(questions.find(question => question.id === id)?.picks).toHaveLength(1);
+      expect(coverage).toContain(`${date},${id},synth`);
+      expect(picks).toContain(`,${id},open,`);
+    }
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
 
 function withProofSlots(check: (slots: ProofSlot[]) => void) {
   const site = mkdtempSync(join(realpathSync(tmpdir()), "stonks-evidence-"));

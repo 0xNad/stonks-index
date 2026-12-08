@@ -273,6 +273,32 @@ test("resolves committed contracts, exact names and a larger-cap ticker; leaves 
   expect(measureRound(reading).questions[0]!.board.map(row => row.assetId)).toEqual(["gamma"]);
 });
 
+test("commodity and index questions resolve only to tokenized listings of their kind", () => {
+  const silverMeme = asset("silver-2", "Silver", "SILVER", null, 900);
+  const spx = asset("spx6900", "SPX6900", "SPX", null, 900);
+  const goldMemes = [asset("gold-5", "Gold", "GOLD", null, 50), asset("gold-8", "Gold", "GOLD", null, 40)];
+  const kag = { ...asset("kinesis-silver", "Kinesis Silver", "KAG", null, 160), categories: ["Tokenized Silver"] };
+  const paxg = { ...asset("pax-gold", "PAX Gold", "PAXG", null, 1600), categories: ["Tokenized Gold"] };
+  const spyx = { ...asset("sp500-xstock", "SP500 xStock", "SPYX", null, 80), solanaMint: "6".repeat(44),
+    categories: ["Tokenized Exchange-Traded Funds (ETFs)"] };
+  const snapshot = new Map([silverMeme, spx, ...goldMemes, kag, paxg, spyx].map(asset => [asset.id, asset]));
+  const lookup = (name: string, symbol: string | null, question: string) =>
+    snapshotRegistry.lookup(snapshot, { name, symbol, contract: null }, question);
+  // Without a scope these words land on memecoins, the FBTC precedent.
+  expect(lookup("Silver", null, "open-crypto")).toEqual({ assetId: "silver-2", match: "name" });
+  expect(lookup("S&P 500", "SPX", "open-crypto")).toEqual({ assetId: "spx6900", match: "ticker" });
+  expect(lookup("Gold", "GOLD", "open-crypto")).toEqual({ assetId: "gold-5", match: "ambiguous" });
+  for (const [name, symbol] of [["Silver", null], ["Gold", "GOLD"], ["Gold", null], ["XAU", null]] as const) {
+    expect(lookup(name, symbol, "open-commodities")).toBeNull();
+  }
+  expect(lookup("S&P 500", "SPX", "open-indices")).toBeNull();
+  expect(lookup("S&P 500 index fund", null, "open-indices")).toBeNull();
+  expect(lookup("Kinesis Silver", "KAG", "open-commodities")).toEqual({ assetId: "kinesis-silver", match: "name" });
+  expect(lookup("PAXG", null, "open-commodities")).toEqual({ assetId: "pax-gold", match: "ticker" });
+  expect(lookup("PAXG", null, "open-indices")).toBeNull();
+  expect(lookup("SP500 xStock", "SPYX", "open-indices")).toEqual({ assetId: "sp500-xstock", match: "name" });
+});
+
 test("uses enriched committed metadata without replacing the earlier market figures", async () => {
   const mint = "4".repeat(44);
   const quote = `Buy Alpha (AAA), mint ${mint}.`;

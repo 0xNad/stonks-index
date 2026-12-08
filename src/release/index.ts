@@ -197,8 +197,10 @@ export async function runRelease({ root, home, bun, env, scheduled = false }: Re
             await snapshot.verify(workspace.candidate, hashes);
             if (env.STONKS_RELEASE_DRY_RUN !== "1") {
               step = "deploy";
-              await deployCandidate(ports, { args: [npx, "-y", "vercel@62.7.0"], cwd: workspace.candidate, env: commandEnv,
-                timeoutMs: 300_000, capture: true }, manifest, origin,
+              // The launch agent may be unable to open the user's cache on a removable volume.
+              const cliEnv = scheduled ? { ...commandEnv, npm_config_cache: join(defaultState, "npm-cache") } : commandEnv;
+              await deployCandidate(ports, { args: [npx, "-y", "vercel@62.7.0"], cwd: workspace.candidate,
+                env: cliEnv, timeoutMs: 300_000, capture: true }, manifest, origin,
                 () => ports.rescan(workspace.candidate, hashes, state), log);
             }
             log("done", `round ${snapshot.roundId} ${env.STONKS_RELEASE_DRY_RUN === "1" ? "verified in dry run" : "served"}`);

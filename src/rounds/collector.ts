@@ -8,7 +8,7 @@ import type { MarketData } from "../market";
 import type { CallCode, CallMetadata, CallResult, MemberGapReason, ModelProvider } from "../panel";
 import { allowsUnreportedModel } from "../panel/commands";
 import type { Committer } from "../proof";
-import { QUESTION_SET, questionsFor, schedule } from "../questions";
+import { questionSetFor, questionsFor, schedule } from "../questions";
 import { DAY, RunError, SECOND, jsonFiles, readJson, stamp, utcDate, withWriterLock, writeJson } from "../storage";
 import type { Paths } from "../storage";
 import { freezeBasket, readFrozenBasket } from "./basket";
@@ -285,7 +285,7 @@ function lastObservation(journal: Journal): string {
 function answersFile(journal: Journal) {
   return {
     schema: "stonks-index/answers/1", roundId: journal.id, sequence: journal.sequence, cluster: journal.cluster,
-    questionSet: QUESTION_SET, questions: journal.questions, panel: journal.plan.members,
+    questionSet: questionSetFor(journal.id).id, questions: journal.questions, panel: journal.plan.members,
     plan: { mode: journal.plan.mode, repeats: journal.plan.repeats, coverage: journal.plan.coverage, event: journal.plan.event },
     claimedAt: journal.claimedAt, collectedTo: journal.closedAt, windowClosesAt: journal.closesAt,
     scheduleException: journal.scheduleException, gapsBefore: journal.gapsBefore,
@@ -333,7 +333,7 @@ async function advance(paths: Paths, journal: Journal, deps: Dependencies): Prom
       const basket = frozen ?? freezeBasket(paths.state, snapshot, capturedAt);
       if (!basket) return pending("basket-eligibility");
       journal.market = snapshot;
-      journal.questions = questionsFor(journal.sequence, basket);
+      journal.questions = questionsFor(questionSetFor(journal.id), journal.sequence, basket);
       journal.slots = schedule(journal.id, journal.questions, journal.plan.members, journal.plan.repeats)
         .map(slot => ({ ...slot, attempts: [] }));
       persist();
