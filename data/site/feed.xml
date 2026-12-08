@@ -5,6 +5,13 @@
     <link>https://stonks-index.vercel.app/</link>
     <description>Daily majority picks from the Stonks Index board. Powered by CoinGecko. Not advice.</description>
     <item>
+      <title>Round 6: BTC, ETH, SOL</title>
+      <description>BTC (3 of 3 models), ETH (3 of 3 models), SOL (3 of 3 models). Stonks Index 35.6 (stonks?). Round 6 vs round 5 (7 Dec), Claude and Grok 4.7 Build, via the Grok command-line tool. Powered by CoinGecko. Not advice.</description>
+      <link>https://stonks-index.vercel.app/</link>
+      <guid isPermaLink="false">stonks-index/round/2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 14:26:54 GMT</pubDate>
+    </item>
+    <item>
       <title>Round 5: BTC, ETH, BTC</title>
       <description>BTC (2 of 2 models), ETH (2 of 2 models), BTC (1 of 2 models). Stonks Index 34.0 (not stonks). Round 5 vs round 4 (6 Dec), Claude and Grok 4.7 Build, via the Grok command-line tool. GPT has no analyzed answers this round. Powered by CoinGecko. Not advice.</description>
       <link>https://stonks-index.vercel.app/</link>

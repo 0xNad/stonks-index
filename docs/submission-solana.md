@@ -30,7 +30,7 @@ Infrastructure · Data and analytics. Stonks Index gives traders and builders a 
 
 ## What we built during the hackathon
 
-The repository started on 2 Dec 2026, during the hackathon. All capabilities below were built during the event. Dates are from Git history.
+The repository started on 2 Dec 2026, during the hackathon. All capabilities below were built during the event. Dates are from Git history and the published round records.
 
 | Date | What landed |
 | --- | --- |
@@ -38,6 +38,9 @@ The repository started on 2 Dec 2026, during the hackathon. All capabilities bel
 | 3 Dec 2026 | CoinGecko snapshot and registry, reader and return scoring, the first devnet round and browser proof. Board added the basket index, model agreement and matched-round comparisons. Asset pages added full answers and GeckoTerminal liquidity and safety chips. Minds, Record, weekly Snapshot, Method, the unscored House question and the local demo landed. |
 | 4 Dec 2026 | Round 2 landed and reader-1 re-read it after the permission fix. Daily JSON and RSS feeds, searchable AI visibility with embeddable badges, the Data page, picks and coverage CSVs, `llms.txt` and cross-origin access for data files. Share previews, AI attention movers, Today’s read, the home track record and a one-line explanation under the home title. A daily release that redeploys the site after each clean round, and a captioned demo-video recorder. Copy fixes from a judge’s-eye review put the proof up front and labelled past price moves as prior. |
 | 5 Dec 2026 | Round 3 went live with all three models answering. The first one-day returns appeared on Record. The reviewed release pipeline landed and the daily runner was updated to build, verify and deploy the site from round 4. |
+| 6 Dec 2026 | The scheduled run produced round 4’s answers, readings, scores, proof and site data, which were checked in on 7 Dec. |
+| 7 Dec 2026 | Round 5 landed, the Board put agreed picks and the index first, and the demo was re-recorded on the new layout. |
+| 8 Dec 2026 | The scheduled run added round 6’s answers, readings, scores, proof and site data. |
 
 ## Who it is for
 
@@ -61,21 +64,21 @@ Every visibility check includes CoinGecko’s top 250 Solana ecosystem tokens. E
 
 ## Limits
 
-The current export contains three devnet rounds, 3–5 Dec 2026. In round 3, Claude, GPT and Grok each answered all 39 slots. Reader-1 analyzed 113 of the 117 answers, leaving 4 unread. Claude had missed round 2 after its calls stalled on a macOS permission prompt. [Panel coverage](../data/site/minds.json) · [Method](method.md#changelog)
+The current export contains six devnet rounds, 3–8 Dec 2026. In round 6, Claude, GPT and Grok each answered 39 slots, and Reader-1 analyzed all 39 answers per model. Minds counts 36 answered and analyzed per model because it leaves out the unscored House question. Claude missed round 2 after its calls stalled on a macOS permission prompt. [Slot coverage](../data/site/coverage.csv) · [Panel coverage](../data/site/minds.json) · [Method](method.md#changelog)
 
-In round 3’s open questions, models named 18 of 620 tracked coins and picked 12. Record follows 51 open-question majority picks across the three rounds. The 11 round 1 picks have one-day returns from the 5 Dec UTC close. The first closes for rounds 2 and 3 are 6 and 7 Dec UTC. CLI replies sample model behavior. The memo establishes timing and byte integrity, while model provenance depends on the collection process. [Visibility export](../data/site/visibility.json) · [Record export](../data/site/record.json)
+In round 6’s open questions, models named 20 of 620 tracked coins and picked 17. Record follows 91 open-question majority picks. At the one-day horizon, 60 have scored returns and 31 are waiting for the target close. CLI replies sample model behavior. The memo establishes timing and byte integrity, while model provenance depends on the collection process. [Visibility export](../data/site/visibility.json) · [Record export](../data/site/record.json)
 
 ## Judging walkthrough
 
-On the Board, find **New here? 3 minutes** just below **Today’s read**. Watch the demo, then follow the three numbered links. [Demo video](https://stonks-index.vercel.app/demo/stonks-index-demo.mp4)
+On the Board, find **New here? 3 minutes** below **Top picks by question**. Watch the demo, then follow the three numbered links. [Demo video](https://stonks-index.vercel.app/demo/stonks-index-demo.mp4)
 
-1. **Read GPT’s Jupiter pick.** The link lands at **Full answer** for the round 3 Solana tokens question on Jupiter’s asset page.
-2. **Check the Solana receipt.** The link opens round 3 on Proof. Follow **Transaction** to the Solana Explorer or select **Verify** to compare the published answers with the finalized memo.
+1. **Read GPT’s Jupiter pick.** The link lands at **Full answer** for the round 6 Solana tokens question on Jupiter’s asset page. [Full answer](https://stonks-index.vercel.app/assets/jupiter-exchange-solana/#answer-2026-12-08-gpt/open-solana/2)
+2. **Check the Solana receipt.** The link opens round 6 on Proof. Follow **Transaction** to the Solana Explorer or select **Verify** to compare the published answers with the finalized memo. [Round 6 proof](https://stonks-index.vercel.app/proof/#2026-12-08)
 3. **Download CSVs and get the feeds.** Open Data for `picks.csv`, `coverage.csv`, the JSON and RSS feeds, and `llms.txt`.
 
 ### Demo recording plan
 
-Regenerate the captioned MP4 with `bun run demo-video` on a Mac with Google Chrome and ffmpeg installed. The recording plan runs 2:19. Rehearse with **Round 3 · 5 Dec 2026 · devnet**.
+Regenerate the captioned MP4 with `bun run demo-video` on a Mac with Google Chrome and ffmpeg installed. The recording plan runs 2:19. Rehearse with **Round 5 · 7 Dec 2026 · devnet**.
 
 | Time | What the video shows |
 | --- | --- |
@@ -104,7 +107,7 @@ Regenerate the captioned MP4 with `bun run demo-video` on a Mac with Google Chro
 - **Board** with the Solana tab, Jupiter’s GPT marks and the agreement detail expanded.
 - **Jupiter** with the Solana safety disclosure, CoinGecko credit and a full GPT answer that picked Jupiter for the Solana tokens question.
 - **AI visibility** with Jupiter’s search result and model counts, plus **Data** with the JSON, CSV and `llms.txt` links.
-- **Record** with the first scored returns, pending horizons and **Return details and scoring method** visible.
+- **Record** with scored one-day returns and pending horizons visible in **Majority pick outcomes**.
 - **Proof** with the devnet label, transaction link and actual verification result.
 
 ## Submission checklist

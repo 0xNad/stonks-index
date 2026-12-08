@@ -63,7 +63,7 @@ Market data is [Powered by CoinGecko](https://www.coingecko.com/en/api). On-chai
 
 ## Limits
 
-Claude and GPT answered in the 3 Dec 2026 baseline, which was committed on devnet. The operator runs collection. CLI answers can differ from personalized chat answers, reader labels can be wrong, and quoted prices can be hard to trade in thin pools. The board reports model output for research. [Coverage](data/site/minds.json) · [Limits and disclosure](https://stonks-index.vercel.app/method/#limits)
+The current export contains six devnet rounds from 3–8 Dec 2026. Claude, GPT and Grok all answered in the latest round. The operator runs collection. CLI answers can differ from personalized chat answers, reader labels can be wrong, and quoted prices can be hard to trade in thin pools. The board reports model output for research. [Coverage](data/site/minds.json) · [Limits and disclosure](https://stonks-index.vercel.app/method/#limits)
 
 ## Hackathon submissions
 
