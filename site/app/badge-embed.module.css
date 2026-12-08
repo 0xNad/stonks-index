@@ -1,0 +1,64 @@
+.badge {
+  display: grid;
+  gap: var(--space-8);
+  min-inline-size: 0;
+  padding: var(--space-12) var(--space-16);
+  border: var(--rule);
+  border-radius: var(--card-radius);
+  background: var(--quiet);
+  font-variant-numeric: var(--figures);
+}
+
+.image {
+  display: grid;
+  align-items: center;
+  justify-self: start;
+  min-block-size: var(--tap);
+  max-inline-size: 100%;
+}
+
+.image img {
+  display: block;
+  max-inline-size: 100%;
+  block-size: auto;
+}
+
+.badge details {
+  min-inline-size: 0;
+}
+
+.badge summary {
+  inline-size: fit-content;
+  min-block-size: var(--tap);
+  padding-block: var(--space-8);
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.snippet {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  margin-block: var(--space-12);
+}
+
+.snippet textarea {
+  inline-size: 100%;
+  min-inline-size: 0;
+  resize: vertical;
+  padding: var(--space-8);
+  border: var(--edge);
+  border-radius: var(--control-radius);
+  background: var(--quiet);
+  color: var(--ink);
+  font: var(--text-label) / var(--leading-body) var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--ink-2);
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+<title id="title">Stonks Index · 2026-12-07</title>
+<desc id="description">Round 5. not stonks. 36 verdict answers with a stance · 2 of 3 models · model-weighted. Verdict calls: 54 scheduled · 36 answered · 36 analyzed · 18 missed. Matched open answers vs 2026-12-06 · model-weighted</desc>
+<rect width="1200" height="630" fill="#ffffff"/>
+<rect x="32.5" y="32.5" width="1135" height="565" rx="12" fill="none" stroke="#e3e6ea" stroke-width="1"/>
+<rect x="48" y="56" width="1104" height="254" fill="#f6f7f9"/>
+<path d="M64 110.5h1072M64 318.5h1072M64 542.5h1072" stroke="#e3e6ea" stroke-width="1"/>
+<g fill="#101418" font-family="Open Sans, sans-serif" style="font-variant-numeric: tabular-nums">
+<text x="64" y="96" font-family='"Barlow Condensed", "Arial Narrow", Arial, sans-serif' font-size="32" font-weight="800">STONKS INDEX</text>
+<text x="1136" y="96" text-anchor="end" font-size="20" fill="#4b5563">2026-12-07 UTC · round 5 · Solana devnet</text>
+<text x="64" y="234" font-family='Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif' font-size="96" font-weight="700">34.0</text>
+<g transform="translate(64 252) rotate(-2 97 22)" fill="#b91c1c">
+<rect x="0.5" y="0.5" width="193" height="43" rx="5" fill="none" stroke="#b91c1c" stroke-width="1"/>
+<rect x="3.5" y="3.5" width="187" height="37" rx="2" fill="none" stroke="#b91c1c" stroke-width="1"/>
+<text x="97" y="31" text-anchor="middle" font-family='"Barlow Condensed", "Arial Narrow", Arial, sans-serif' font-size="24" font-weight="800">NOT STONKS</text>
+</g>
+<text x="1136" y="264" text-anchor="end" font-size="20" fill="#4b5563">36 verdict answers with a stance · 2 of 3 models · model-weighted</text>
+<text x="1136" y="292" text-anchor="end" font-size="20" fill="#4b5563">Verdict calls · 54 scheduled · 36 answered · 36 analyzed · 18 missed</text>
+<text x="64" y="355" font-size="20" fill="#4b5563">Matched open answers vs 2026-12-06 · model-weighted</text>
+<text x="64" y="383" font-size="18" fill="#4b5563">Today · 36 scheduled · 36 answered · 36 analyzed</text>
+<text x="64" y="408" font-size="18" fill="#4b5563">Previous · 36 scheduled · 36 answered · 36 analyzed</text>
+<text x="64" y="450" font-size="22">TAO · New · 0 of 36 → 1 of 36 analyzed answers · +2.8 pp · Small sample</text>
+<text x="64" y="485" font-size="22">FET · New · 0 of 36 → 1 of 36 analyzed answers · +2.8 pp · Small sample</text>
+<text x="64" y="520" font-size="22">BTC · Falling · 10 of 36 → 9 of 36 analyzed answers · −2.8 pp · Small sample</text>
+<text x="64" y="567" font-size="16" fill="#4b5563">AI-generated answers · Data by CoinGecko</text>
+<text x="1136" y="567" text-anchor="end" font-size="16" fill="#4b5563">This is what the machines say. It is not advice.</text>
+</g>
+</svg>

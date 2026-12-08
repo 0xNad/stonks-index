@@ -1,0 +1,33 @@
+# local only
+research/_*
+.env
+.env.*
+!.env.example
+node_modules/
+.next/
+out/
+.release-build-*/
+dist/
+.DS_Store
+*.log
+
+# brand art and the built mock stay local until the STONKS licence is on record (design/assets/README.md)
+design/assets/*.webp
+design/assets/*.png
+design/mockup.html
+
+# tool logs from the pilot can hold local paths
+research/pilot/raw/**/*.log
+research/pilot/raw/**/*.err
+research/pilot/raw/run.log.tmp
+
+# pilot answers and the files derived from them stay local (see README, "The pilot")
+research/pilot/raw/
+research/pilot/*.json
+research/pilot/FINDINGS.local.md
+
+# Private runner state belongs outside the repository.
+.stonks/
+data/**/*.market.json
+data/**/rehearsal-*.json
+data/onchain/

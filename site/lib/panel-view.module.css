@@ -1,0 +1,93 @@
+.stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-16); }
+.sections { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-32); }
+.note { color: var(--ink-3); font-size: var(--text-label); }
+.note a { color: inherit; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--card-min)), 1fr));
+  gap: var(--space-16);
+}
+
+.card, .digest { min-inline-size: 0; padding: var(--space-16); overflow-wrap: anywhere; }
+.card h3 { margin: 0 0 var(--space-8); }
+.card > header { border-block-start: var(--chart-gap) solid var(--model-colour); padding-block-start: var(--space-12); }
+.card dl { display: grid; gap: var(--space-12); }
+.card dt { color: var(--ink-2); font-size: var(--text-label); }
+.card dd { margin-block-start: var(--space-4); }
+
+.track { display: block; position: relative; block-size: var(--chart-track); margin-block: var(--space-4); background: var(--quiet); }
+.fill { position: absolute; inset-block: 0; background: var(--model-colour); }
+.returnTrack::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: var(--edge-strong);
+}
+.pendingFinding {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-16);
+  padding: var(--section-pad);
+  background: var(--quiet);
+}
+.pendingFinding p { flex: 1 1 var(--card-min); }
+
+.early { color: var(--ink-3); }
+
+.table {
+  border-collapse: separate;
+  border-spacing: 0;
+  inline-size: 100%;
+  text-align: start;
+}
+.table td, .table th {
+  padding: var(--space-12);
+  border-block-end: var(--rule);
+  text-align: start;
+  vertical-align: top;
+}
+.table thead th {
+  background: var(--quiet);
+  border-block-end-color: var(--line-strong);
+  color: var(--ink-3);
+  font-size: var(--text-label);
+  font-weight: var(--weight-label);
+  white-space: nowrap;
+}
+.table tbody tr:last-child > * { border-block-end: 0; }
+.table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  min-inline-size: var(--column-label);
+  background: var(--ground);
+  font-weight: var(--weight-label);
+}
+.table td { min-inline-size: var(--column-value); }
+.table td strong, .table td .note, .table th .note { display: block; font-weight: var(--weight-body); }
+.table :is(th, td) a { display: inline-flex; min-block-size: var(--tap); align-items: center; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li + li { margin-block-start: var(--space-4); }
+.digestGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+.digest h2 { margin-block-end: var(--space-8); }
+.digest li { padding-block: var(--space-8); }
+.digest li + li { margin: 0; border-block-start: var(--rule); }
+.digest li:last-child { padding-block-end: 0; }
+.moves td { white-space: nowrap; }
+
+.skeleton { display: grid; gap: var(--space-12); padding: var(--space-16); background: var(--quiet); }
+.skeleton div { display: grid; gap: var(--space-12); }
+.skeleton span { display: block; inline-size: min(80%, var(--skeleton-line)); block-size: var(--space-12); background: var(--line); }
+.skeleton span:nth-child(2) { inline-size: min(65%, var(--skeleton-short)); }
+
+@media (max-width: 720px) {
+  .digestGrid { grid-template-columns: minmax(0, 1fr); }
+  .table tbody th { position: static; }
+}
+
+@media (forced-colors: active) {
+  .fill { forced-color-adjust: none; background: var(--system-link); }
+  .returnTrack::after { border-color: var(--system-text); }
+}

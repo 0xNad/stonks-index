@@ -1,0 +1,49 @@
+{
+  "name": "stonks-index",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "workspaces": ["src/core"],
+  "scripts": {
+    "build": "tsc --noEmit && bun build src/cli/main.ts --target=bun --outdir=dist --packages=external",
+    "lint": "bun scripts/lint-imports.ts",
+    "dev": "bun test --watch",
+    "site:build": "bun \"${STONKS_BUILD_SITE_DIR:-site}/scripts/prepare-proofs.ts\" && bun \"${STONKS_BUILD_SITE_DIR:-site}/lib/home-export.ts\" && next build \"${STONKS_BUILD_SITE_DIR:-site}\" && bun \"${STONKS_BUILD_SITE_DIR:-site}/scripts/check-visibility-size.ts\"",
+    "site:dev": "bun site/scripts/prepare-proofs.ts && bun site/lib/home-export.ts && WATCHPACK_POLLING=1000 next dev site --webpack",
+    "demo": "bun scripts/demo.ts",
+    "demo-video": "bun scripts/demo-video.ts",
+    "collect": "bun src/cli/main.ts collect",
+    "read": "bun src/cli/main.ts read",
+    "score": "bun src/cli/main.ts score",
+    "coverage": "bun src/cli/main.ts coverage",
+    "publish": "bun src/cli/main.ts publish",
+    "verify": "bun src/cli/main.ts verify",
+    "replay": "bun src/cli/main.ts replay",
+    "panel-preflight": "bun src/cli/main.ts panel-preflight",
+    "sandbox-profile": "bun src/cli/main.ts sandbox-profile",
+    "round-zero": "bun src/cli/main.ts round-zero",
+    "market-check": "bun src/cli/main.ts market-check",
+    "setup-devnet": "bun src/cli/main.ts setup-devnet",
+    "rehearse": "bun src/cli/main.ts rehearse",
+    "probe-rpc": "bun src/cli/main.ts probe-rpc",
+    "release-check": "bun scripts/secret-scan.ts release",
+    "release": "bun scripts/release.ts"
+  },
+  "dependencies": {
+    "@coingecko/coingecko-typescript": "9.1.0",
+    "@solana-program/memo": "0.16.0",
+    "@solana/codecs-strings": "8.6.0",
+    "@solana/kit": "8.6.0",
+    "lucide-react": "1.87.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "typescript": "5.9.3"
+  }
+}

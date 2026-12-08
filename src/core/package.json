@@ -1,0 +1,9 @@
+{
+  "name": "@stonks-index/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./types": "./types.ts",
+    "./bytes": "./bytes.ts"
+  }
+}

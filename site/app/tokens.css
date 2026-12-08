@@ -1,0 +1,187 @@
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url("../fonts/barlow-condensed-latin-800.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 800;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../../design/fonts/open-sans-latin-400-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Open Sans";
+  src: url("../../design/fonts/open-sans-latin-600-normal.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+}
+
+:root {
+  color-scheme: light;
+  --ground: #ffffff;
+  --quiet: #f6f7f9;
+  --line: #e3e6ea;
+  --line-strong: #818995;
+  --ink: #101418;
+  --ink-2: #4b5563;
+  --ink-3: #6b7280;
+  --link: #1d4ed8;
+  --up: #15803d;
+  --down: #b91c1c;
+  --amber: #b45309;
+  --tie: #ff8c00;
+  --suit: #253342;
+  --skin-light: #e8d8bc;
+  --skin-mid: #b7a58a;
+  --skin-shade: #7c6a55;
+  --skin-depth: #4d3e31;
+  --eye: #3978a1;
+  --eye-white: #e7e1d4;
+  --clipboard: #d6e0e9;
+  --named-fill: #718198;
+  --picked-fill: #40536a;
+  --model-claude: #D9734E;
+  --model-gpt: #009AA6;
+  --model-grok: #7B5CD6;
+  --model-unknown: #9ca3af;
+  --shadow-ink: #10141814;
+  --clear: transparent;
+  --system-text: CanvasText;
+  --system-link: LinkText;
+  --system-selected-text: HighlightText;
+  --system-selected: Highlight;
+
+  --rule-size: 1px;
+  --chart-gap: 2px;
+  --edge: var(--rule-size) solid var(--line);
+  --edge-strong: var(--rule-size) solid var(--line-strong);
+  --edge-clear: var(--rule-size) solid var(--clear);
+  --rule: var(--edge);
+  --card-radius: 10px;
+  --control-radius: 6px;
+  --chip-radius: 100vmax;
+  --shadow: 0 1px 2px var(--shadow-ink);
+  --shadow-sheet: 0 8px 24px #1014181f;
+  --focus-ring: 3px solid var(--link);
+  --focus-offset: 2px;
+  --focus-inset: -3px;
+  --stamp-border: 3px double currentColor;
+  --stamp-angle: -2deg;
+
+  --font-display: "Barlow Condensed", Impact, "Arial Narrow", sans-serif;
+  --font-heading: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --font-body: "Open Sans", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --weight-body: 400;
+  --weight-label: 600;
+  --weight-heading: 700;
+  --weight-display: 800;
+  --figures: tabular-nums;
+  --leading-body: 1.55;
+  --leading-label: 1.3;
+  --leading-display: 1.1;
+
+  --text-compact: .75rem;
+  --text-label: .875rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
+  --text-wordmark: 1.625rem;
+  --text-stamp: 1.125rem;
+  --text-subheading: 1.25rem;
+  --text-section-small: 1.375rem;
+  --text-section: clamp(1.5rem, 3vw, 2rem);
+  --text-card: clamp(1.375rem, 2.4vw, 1.875rem);
+  --text-value: 1.375rem;
+  --text-stat: clamp(1.75rem, 4vw, 3rem);
+  --text-title: clamp(2.125rem, 5vw, 4.125rem);
+  --text-report-title: clamp(2rem, 3.6vw, 2.75rem);
+  --text-title-phone: clamp(2rem, 8vw, 3rem);
+  --text-finding: clamp(1.625rem, 3.8vw, 3.25rem);
+
+  --space-2: 2px;
+  --space-3: 3px;
+  --space-4: 4px;
+  --space-5: 5px;
+  --space-6: 6px;
+  --space-7: 7px;
+  --space-8: 8px;
+  --space-9: 9px;
+  --space-10: 10px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-16: 16px;
+  --space-18: 18px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+
+  --icon-size: 1rem;
+  --icon-stroke: 1.75;
+  --tap: 44px;
+  --bottom-nav-size: 58px;
+  --bottom-nav-inset: calc(var(--bottom-nav-size) + env(safe-area-inset-bottom, 0px));
+  --gutter: clamp(var(--space-16), 4vw, var(--space-40));
+  --shell: 1140px;
+  --measure: 68ch;
+  --finding-measure: 41ch;
+  --card-min: 16rem;
+  --card-compact: 13rem;
+  --card-directory: 15rem;
+  --card-mover: 19rem;
+  --stat-min-height: 96px;
+  --coverage-min: 34rem;
+  --column-min: 8rem;
+  --column-date: 12rem;
+  --column-label: 96px;
+  --column-value: 112px;
+  --column-asset-data: 88px;
+  --basket-min: 32rem;
+  --search-max: 36rem;
+  --chart-label: 4.5rem;
+  --chart-value: 6ch;
+  --list-indent: 1.65em;
+  --nested-indent: 1.15em;
+  --example-meta: 18rem;
+  --skeleton-line: 360px;
+  --skeleton-short: 240px;
+  --header-size: 64px;
+  --header-phone: 52px;
+  --section-pad: clamp(var(--space-16), 3vw, var(--space-28));
+  --page-pad: clamp(var(--space-24), 4vw, var(--space-48));
+  --character-stamp: 24px;
+  --character-logo: 36px;
+  --character-empty: 96px;
+  --character-phone: 64px;
+  --character-lead: clamp(128px, 15vw, 200px);
+  --chart-track: 8px;
+  --model-dot: 10px;
+
+  --motion-rise: 8px;
+  --animation-character: character-enter 200ms ease-out both;
+
+  /* Static PNG layout units, read by the Open Graph renderer. */
+  --share-padding: 52;
+  --share-inset: 28;
+  --share-gap: 14;
+  --share-character: 186;
+  --share-stamp-character: 28;
+  --share-heading: 60;
+  --share-heading-long: 48;
+  --share-detail: 28;
+  --share-label: 23;
+  --share-wordmark: 32;
+  --share-ticker: 34;
+}
+
+@keyframes character-enter {
+  from { opacity: .6; translate: 0 var(--motion-rise); }
+  to { opacity: 1; translate: 0 0; }
+}

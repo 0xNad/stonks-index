@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+<title id="title">Stonks Index · 2026-12-03</title>
+<desc id="description">Round 1. stonks?. 30 verdict answers with a stance · 2 of 2 models · model-weighted. Verdict calls: 36 scheduled · 30 answered · 30 analyzed · 5 held · 1 missed. First round · baseline for future comparisons.</desc>
+<rect width="1200" height="630" fill="#000723"/>
+<rect x="32" y="32" width="1136" height="566" rx="12" fill="#001142" stroke="#24307A"/>
+<g fill="#F2F4FF" font-family="Open Sans, sans-serif" style="font-variant-numeric: tabular-nums">
+<text x="64" y="96" font-size="28" font-weight="600">stonks index</text>
+<text x="1136" y="96" text-anchor="end" font-size="20" fill="#B4BCE6">2026-12-03 UTC · round 1 · Solana devnet</text>
+<text x="64" y="234" font-size="96" font-weight="600">37.2</text>
+<text x="64" y="282" font-size="28" fill="#FF8C00">stonks?</text>
+<text x="1136" y="264" text-anchor="end" font-size="20" fill="#B4BCE6">30 verdict answers with a stance · 2 of 2 models · model-weighted</text>
+<text x="1136" y="292" text-anchor="end" font-size="20" fill="#B4BCE6">Verdict calls · 36 scheduled · 30 answered · 30 analyzed · 5 held · 1 missed</text>
+<path d="M926 181h130v-24l48 48-48 48v-24H926z" fill="#FF8C00" transform="rotate(11.5625 1015 205)"/>
+<path d="M64 318h1072" stroke="#24307A"/>
+<text x="64" y="355" font-size="20" fill="#B4BCE6">First round · baseline for future comparisons.</text>
+
+<text x="64" y="567" font-size="16" fill="#8C96CC">AI-generated answers · Data by CoinGecko</text>
+<text x="1136" y="567" text-anchor="end" font-size="16" fill="#8C96CC">This is what the machines say. It is not advice.</text>
+</g>
+</svg>
